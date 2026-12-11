@@ -24,7 +24,7 @@ app.use(express.static(path.join(__dirname, "public")));
 //   true  → use fake sample data, no Azure account needed
 //   false → connect to Azure Cosmos DB for real data
 // ─────────────────────────────────────────────────────────
-const LOCAL_MODE = true;
+const LOCAL_MODE = false;
 
 
 // ─────────────────────────────────────────────────────────
