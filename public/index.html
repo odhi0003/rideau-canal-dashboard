@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    viewport meta tag: makes the page look correct on phones and tablets.
+    Without it, mobile browsers zoom out and make everything tiny.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rideau Canal Skateway – Live Monitor</title>
+
+  <!--
+    Chart.js (loaded from a CDN — no install needed).
+    This library draws the line charts for historical data.
+    CDN = Content Delivery Network, a server that hosts popular libraries
+    so you can link to them directly instead of downloading them yourself.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Our own stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE HEADER
+  ═══════════════════════════════════════════════════════ -->
+  <header>
+    <h1>❄️ Rideau Canal Skateway</h1>
+    <p class="subtitle">Real-Time Safety Monitoring Dashboard</p>
+
+    <!--
+      Overall system status badge.
+      The JavaScript in app.js will update the text and colour of this
+      element based on the data it receives.
+    -->
+    <div id="system-status" class="status-badge status-loading">
+      ⏳ Loading…
+    </div>
+
+    <!-- Shows the last time data was fetched from the server -->
+    <p class="last-updated">Last updated: <span id="last-updated-time">—</span></p>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       LOCATION CARDS  (one per sensor site)
+       Each card shows the latest reading for that location.
+  ═══════════════════════════════════════════════════════ -->
+  <main>
+    <section class="cards-section">
+      <h2>Current Conditions</h2>
+
+      <div class="cards-container">
+
+        <!-- ── Dow's Lake card ── -->
+        <div class="location-card" id="card-dows-lake">
+          <div class="card-header">
+            <h3>📍 Dow's Lake</h3>
+            <!-- Safety status badge — updated by JavaScript -->
+            <span class="safety-badge" id="badge-dows-lake">—</span>
+          </div>
+          <div class="card-body">
+            <div class="metric">
+              <span class="metric-label">Avg Ice Thickness</span>
+              <span class="metric-value" id="ice-dows-lake">— cm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Avg Surface Temp</span>
+              <span class="metric-value" id="temp-dows-lake">— °C</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Max Snow Accumulation</span>
+              <span class="metric-value" id="snow-dows-lake">— cm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Avg External Temp</span>
+              <span class="metric-value" id="ext-temp-dows-lake">— °C</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Window End</span>
+              <span class="metric-value metric-small" id="time-dows-lake">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Fifth Avenue card ── -->
+        <div class="location-card" id="card-fifth-avenue">
+          <div class="card-header">
+            <h3>📍 Fifth Avenue</h3>
+            <span class="safety-badge" id="badge-fifth-avenue">—</span>
+          </div>
+          <div class="card-body">
+            <div class="metric">
+              <span class="metric-label">Avg Ice Thickness</span>
+              <span class="metric-value" id="ice-fifth-avenue">— cm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Avg Surface Temp</span>
+              <span class="metric-value" id="temp-fifth-avenue">— °C</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Max Snow Accumulation</span>
+              <span class="metric-value" id="snow-fifth-avenue">— cm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Avg External Temp</span>
+              <span class="metric-value" id="ext-temp-fifth-avenue">— °C</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Window End</span>
+              <span class="metric-value metric-small" id="time-fifth-avenue">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── NAC card ── -->
+        <div class="location-card" id="card-nac">
+          <div class="card-header">
+            <h3>📍 NAC</h3>
+            <span class="safety-badge" id="badge-nac">—</span>
+          </div>
+          <div class="card-body">
+            <div class="metric">
+              <span class="metric-label">Avg Ice Thickness</span>
+              <span class="metric-value" id="ice-nac">— cm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Avg Surface Temp</span>
+              <span class="metric-value" id="temp-nac">— °C</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Max Snow Accumulation</span>
+              <span class="metric-value" id="snow-nac">— cm</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Avg External Temp</span>
+              <span class="metric-value" id="ext-temp-nac">— °C</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Window End</span>
+              <span class="metric-value metric-small" id="time-nac">—</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end .cards-container -->
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         HISTORICAL CHARTS  (last 60 minutes)
+    ═══════════════════════════════════════════════════════ -->
+    <section class="charts-section">
+      <h2>Historical Trends (Last Hour)</h2>
+
+      <div class="charts-container">
+
+        <!--
+          Each <canvas> element is where Chart.js draws a chart.
+          The id is used by app.js to find the right canvas.
+        -->
+        <div class="chart-box">
+          <h3>Ice Thickness (cm)</h3>
+          <canvas id="chart-ice"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3>Surface Temperature (°C)</h3>
+          <canvas id="chart-surface-temp"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3>Snow Accumulation (cm)</h3>
+          <canvas id="chart-snow"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3>External Temperature (°C)</h3>
+          <canvas id="chart-ext-temp"></canvas>
+        </div>
+
+      </div><!-- end .charts-container -->
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer>
+    <p>Rideau Canal Skateway Monitoring System · CST8916 Final Project</p>
+    <p>Data auto-refreshes every 30 seconds.</p>
+  </footer>
+
+  <!-- Load our JavaScript file last so the HTML is already loaded when it runs -->
+  <script src="app.js"></script>
+
+</body>
+</html>

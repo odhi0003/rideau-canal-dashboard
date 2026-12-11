@@ -1,0 +1,203 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   styles.css  –  Styling for the Rideau Canal Skateway Dashboard
+   ─────────────────────────────────────────────────────────────────────────────
+
+   Quick CSS primer if you need it:
+   • A "selector" (e.g. body, .card, #some-id) picks which HTML elements to style.
+   • The rules inside { } set visual properties like colour, size, spacing.
+   • Classes start with a dot (.card); IDs start with a hash (#header).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Global reset & base styles ── */
+* {
+  /* box-sizing: border-box means padding and border are included in an
+     element's width/height, which makes layout math much easier. */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #0d1b2a;   /* Dark navy background */
+  color: #e0e8f0;               /* Light text so it shows on the dark background */
+  min-height: 100vh;            /* At least full screen height */
+  padding-bottom: 40px;
+}
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #0a2540, #1a4a7a);
+  text-align: center;
+  padding: 30px 20px 20px;
+  border-bottom: 2px solid #2a6496;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #a8d8ea;
+  margin-bottom: 6px;
+}
+
+header .subtitle {
+  color: #7fb3c8;
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+header .last-updated {
+  color: #5a8a9f;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+/* ── System status badge (top of page) ── */
+.status-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 20px;        /* Rounded pill shape */
+  font-weight: bold;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* Each status has its own colour */
+.status-safe    { background-color: #1a6b3a; color: #a8f0c0; border: 1px solid #2ea860; }
+.status-caution { background-color: #7a5a00; color: #ffe08a; border: 1px solid #c89a00; }
+.status-unsafe  { background-color: #7a1a1a; color: #ffaaaa; border: 1px solid #c03030; }
+.status-loading { background-color: #2a3a4a; color: #8aaccc; border: 1px solid #3a5a7a; }
+
+/* ── Main content area ── */
+main {
+  max-width: 1200px;   /* Don't stretch too wide on large screens */
+  margin: 0 auto;      /* Centre horizontally */
+  padding: 30px 20px;
+}
+
+/* ── Section headings ── */
+h2 {
+  color: #a8d8ea;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2a4a6a;
+}
+
+/* ── Location cards row ── */
+.cards-container {
+  display: grid;
+  /* Create three equal columns on wide screens.
+     On narrow screens the browser wraps them automatically. */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+/* ── Individual location card ── */
+.location-card {
+  background-color: #132035;
+  border: 1px solid #2a4a6a;
+  border-radius: 10px;
+  overflow: hidden;              /* Clip children to rounded corners */
+  transition: transform 0.2s;   /* Smooth hover lift effect */
+}
+
+.location-card:hover {
+  transform: translateY(-3px);  /* Lift card slightly on mouse hover */
+}
+
+/* Card top bar with location name and safety badge */
+.card-header {
+  display: flex;
+  justify-content: space-between;  /* Name on the left, badge on the right */
+  align-items: center;
+  padding: 14px 18px;
+  background-color: #0a2540;
+  border-bottom: 1px solid #2a4a6a;
+}
+
+.card-header h3 {
+  color: #c8e8f8;
+  font-size: 1rem;
+}
+
+/* ── Safety badge on each card ── */
+.safety-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* These classes are added/removed by JavaScript based on the safety status */
+.badge-safe    { background-color: #1a6b3a; color: #a8f0c0; }
+.badge-caution { background-color: #7a5a00; color: #ffe08a; }
+.badge-unsafe  { background-color: #7a1a1a; color: #ffaaaa; }
+.badge-unknown { background-color: #2a3a4a; color: #8aaccc; }
+
+/* Card data rows */
+.card-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-label {
+  color: #7a9ab8;
+  font-size: 0.88rem;
+}
+
+.metric-value {
+  color: #d8eef8;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.metric-small {
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: #5a7a9a;
+}
+
+/* ── Charts section ── */
+.charts-section {
+  margin-top: 10px;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 24px;
+}
+
+/* Individual chart card */
+.chart-box {
+  background-color: #132035;
+  border: 1px solid #2a4a6a;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.chart-box h3 {
+  color: #a8d8ea;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #3a5a7a;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
